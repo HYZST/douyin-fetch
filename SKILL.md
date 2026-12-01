@@ -38,8 +38,8 @@ python scripts/douyin_fetch.py "<链接>" --dry-run
 # 批量（文件里每行一条，支持 # 注释）
 python scripts/douyin_fetch.py --batch links.txt -o "<目录>"
 
-# 通道健康自检（换机器/接口失效时先跑这个）
-python scripts/douyin_fetch.py --check
+# 通道健康自检（换机器/接口失效时先跑这个，需给一个可见作品当样本）
+python scripts/douyin_fetch.py --check "<任意抖音链接>"
 
 # 给程序读结果
 python scripts/douyin_fetch.py "<链接>" --json
@@ -51,9 +51,9 @@ python scripts/douyin_fetch.py "<链接>" --json
 
 ```
 <输出目录>/
-├── dam_好解压#听歌10000分钟_7713395060531908837.mp4        # 视频：作者_标题_ID.mp4
-├── dam_好解压#听歌10000分钟_7713395060531908837.mp3        # 仅 --music 时
-└── 图文作者_三张图的图文笔记_7431266008815910153/          # 图文：一个作品一个目录
+├── 某某_这个视频真的绝了_7000000000000000001.mp4          # 视频：作者_标题_ID.mp4
+├── 某某_这个视频真的绝了_7000000000000000001.mp3          # 仅 --music 时
+└── 某某_三条图的图文笔记_7000000000000000002/             # 图文：一个作品一个目录
     ├── 01.jpeg
     ├── 02.jpeg
     └── 03.jpeg
@@ -100,5 +100,5 @@ python scripts/douyin_fetch.py "<链接>" --json
 
 ## 维护
 
-外部接口随时会变。通道失效时先跑 `--check` 看是哪一层断了，
+外部接口随时会变。通道失效时先跑 `--check "<链接>"` 看是哪一层断了，
 再按 `references/channels.md` 换接口或自建（自建服务端最稳，一次投入长期可用）。

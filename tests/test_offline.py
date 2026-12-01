@@ -39,11 +39,11 @@ VIDEO_PAYLOAD = {
     "msg": "解析成功",
     "data": {
         "jx": {"url": "https://v.douyin.com/ZJWTwHYrUiM/",
-               "item_id": "7713395060531908837", "type": "视频"},
-        "author": {"name": "dam", "uid": "38414226820"},
-        "stat": {"like": 133725, "aweme_id": "7713395060531908837"},
+               "item_id": "7000000000000000001", "type": "视频"},
+        "author": {"name": "某某", "uid": "10000000000"},
+        "stat": {"like": 133725, "aweme_id": "7000000000000000001"},
         "item": {
-            "title": "好解压#听歌10000分钟",
+            "title": "这个视频真的绝了",
             "cover": "https://p95-zjwztc-sign.douyinpic.com/tos-cn-p-0015c000-ce/cover~tplv-dy-360p.jpeg?x-expires=1",
             "muisic": "https://lf26-music-east.douyinstatic.com/obj/ies-music-hj/7713395062580480768.mp3",
             "url": "https://n98-v-ncdnon.douyinvod.com/b1623/video/tos/cn/tos-cn-ve/oEIHMLYeeN.mp4?a=1128&br=1323",
@@ -101,9 +101,9 @@ SSR_ROUTER_DATA = {
         "video_(id)/page": {
             "videoInfoRes": {
                 "item_list": [{
-                    "aweme_id": "7713395060531908837",
+                    "aweme_id": "7000000000000000001",
                     "desc": "SSR 里的作品",
-                    "author": {"nickname": "dam"},
+                    "author": {"nickname": "某某"},
                     "video": {
                         "play_addr": {
                             "uri": "v0d00fg10000d9hd4fvog65hpvajlnp0",
@@ -120,27 +120,27 @@ SSR_ROUTER_DATA = {
 def main():
     print("== 1. 链接识别 ==")
     cases = [
-        ("7.43 复制打开抖音，看看【dam的作品】好解压#听歌10000分钟 "
+        ("7.43 复制打开抖音，看看【某某的作品】这个视频真的绝了 "
          "https://v.douyin.com/ZJWTwHYrUiM/ oQx:/ U@y.tE 09/17", "v.douyin.com/ZJWTwHYrUiM"),
-        ("https://www.douyin.com/note/7431266008815910153", "7431266008815910153"),
-        ("https://www.douyin.com/video/7713395060531908837", "7713395060531908837"),
-        ("7713395060531908837", "7713395060531908837"),
+        ("https://www.douyin.com/note/7000000000000000002", "7000000000000000002"),
+        ("https://www.douyin.com/video/7000000000000000001", "7000000000000000001"),
+        ("7000000000000000001", "7000000000000000001"),
     ]
     for text, want in cases:
         got = D.extract_url(text) or D.extract_id(text) or ""
         check(f"提取 {want}", want in got, f"got={got}")
 
     # 长链直接出 ID + 类型（不联网）
-    t = D.resolve_target("https://www.douyin.com/note/7431266008815910153")
-    check("note 长链识别为图文", t["aweme_id"] == "7431266008815910153" and t["kind_hint"] == "note", str(t))
-    t = D.resolve_target("https://www.douyin.com/video/7713395060531908837")
+    t = D.resolve_target("https://www.douyin.com/note/7000000000000000002")
+    check("note 长链识别为图文", t["aweme_id"] == "7000000000000000002" and t["kind_hint"] == "note", str(t))
+    t = D.resolve_target("https://www.douyin.com/video/7000000000000000001")
     check("video 长链识别为视频", t["kind_hint"] == "video", str(t))
 
     print("\n== 2. 视频 payload ==")
     m = D.parse_payload(VIDEO_PAYLOAD)
     check("kind=video", m["kind"] == "video")
-    check("作者=dam", m["author"] == "dam", m["author"])
-    check("标题含『好解压』", "好解压" in m["title"], m["title"])
+    check("作者=某某", m["author"] == "某某", m["author"])
+    check("标题含『真的绝了』", "真的绝了" in m["title"], m["title"])
     check("拿到 douyinvod 直链", any("douyinvod" in u for u in m["videos"]), str(m["videos"])[:120])
     check("拿到背景音乐", bool(m["music"]), m["music"])
     check("封面不算进 videos", not any("cover" in u for u in m["videos"]))
@@ -172,8 +172,8 @@ def main():
     check("SSR item 也能归一", m["kind"] == "video" and m["videos"], str(m))
 
     print("\n== 6. 命名与后缀 ==")
-    b = D.build_basename("dam", "好解压#听歌10000分钟", "7713395060531908837")
-    check("文件名含作者/标题/ID", "dam" in b and "7713395060531908837" in b, b)
+    b = D.build_basename("某某", "这个视频真的绝了", "7000000000000000001")
+    check("文件名含作者/标题/ID", "某某" in b and "7000000000000000001" in b, b)
     check("去掉非法字符", not any(c in b for c in '\\/:*?"<>|'), b)
     check("jpeg 后缀识别", D.probe_ext("https://x.douyinpic.com/a/b.jpeg?x=1") == ".jpeg")
     check("mp4 后缀识别", D.probe_ext("https://x.douyinvod.com/a/b.mp4?x=1") == ".mp4")
@@ -188,7 +188,7 @@ def main():
 
 
     print("\n== 8. 浏览器通道分支（注入假 DOM，不联网）==")
-    AID = "7713395060531908837"
+    AID = "7000000000000000001"
 
     def fake_dom(aweme_id, kind, videos=(), images=()):
         body = ["<html><head>"]

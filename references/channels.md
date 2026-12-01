@@ -65,7 +65,7 @@ API_CHANNELS = (
 | `video.zacao.top/api/parse` | 需要鉴权（401） |
 | `api.douyin.wtf` | 404（项目已改路径/下线） |
 
-判断接口是否恢复：`python scripts/douyin_fetch.py --check`。
+判断接口是否恢复：`python scripts/douyin_fetch.py --check "<任意公开作品链接>"`。
 
 ## 通道 3：本地浏览器无头渲染（主力，自建）
 

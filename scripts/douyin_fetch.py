@@ -7,7 +7,7 @@ douyin_fetch.py — 抖音链接收割器（视频无水印 + 图文原图）
     python douyin_fetch.py "<分享文案或链接>" [输出目录]
     python douyin_fetch.py "<链接>" -o "D:\\out" --music --json
     python douyin_fetch.py --batch links.txt -o "D:\\out"
-    python douyin_fetch.py --check                 # 通道健康自检
+    python douyin_fetch.py --check "<链接>"        # 通道健康自检
 
 设计要点:
   * 零第三方依赖，仅标准库（Windows 上原源 pip 常不可用，不能赌能装包）。
@@ -990,8 +990,16 @@ def fetch_one(raw: str, out_dir: str, *, music: bool = False, dry_run: bool = Fa
 
 
 def cmd_check(sample: str | None = None) -> None:
-    """通道健康自检：逐条报告可用性。"""
-    sample = sample or "https://www.douyin.com/video/7713395060531908837"
+    """通道健康自检：逐条报告可用性。
+
+    自检要真实访问抖音，需要一个当前可见的作品作样本，所以不内置默认值。
+    """
+    sample = sample or os.environ.get("DOUYIN_SAMPLE")
+    if not sample:
+        log("用法: python douyin_fetch.py --check \"<任意抖音链接或作品 ID>\"")
+        log("     也可设环境变量 DOUYIN_SAMPLE=<链接> 后直接 --check")
+        log("说明: 自检会真实访问抖音，需要给一个当前可见的作品作样本。")
+        return
     tgt = resolve_target(sample)
     log("=" * 62)
     log("通道自检")
